@@ -12,11 +12,11 @@ CÀI ĐẶT
 Add vào gem file
 
 
-gem 'chewy'  
+> gem 'chewy'  
 sau đó bundle
 
 
-bundle
+> bundle
 
 CÁCH SỬ DỤNG
 
@@ -71,25 +71,6 @@ UsersIndex.import
 ```
 Các lệnh được hỗ trợ bạn có thể tham khảo trong list sau
 
-1
-2
-3
-4
-5
-6
-7
-8
-9
-10
-11
-12
-13
-14
-15
-16
-17
-18
-19
 UsersIndex.delete # destroy index if exists
 UsersIndex.delete!
  
@@ -159,7 +140,8 @@ UsersIndex.filter{ name(execution: :bool) == ['Fred', 'Johny'] }
 UsersIndex.filter{ name(:f) == ['Fred', 'Johny'] }
 UsersIndex.filter{ name(:fielddata) == ['Fred', 'Johny'] }
 UsersIndex.filter{ name(execution: :fielddata) == ['Fred', 'Johny'] }
-
+```
+```Ruby
 Regexp filter
 
 
@@ -171,13 +153,15 @@ UsersIndex.filter{ name.first !~ /s.*y/ }
  
 UsersIndex.filter{ name.first(:anystring, :intersection) == /s.*y/ }
 UsersIndex.filter{ name.first(flags: [:anystring, :intersection]) == /s.*y/ }
-
+```
+```Ruby
 Prefix filter
 
 
 UsersIndex.filter{ name =~ re' }
 UsersIndex.filter{ name !~ 'Joh' }
-
+```
+```Ruby
 Exists filter
 
 
@@ -186,14 +170,16 @@ UsersIndex.filter{ !!name }
 UsersIndex.filter{ !!name? }
 UsersIndex.filter{ name != nil }
 UsersIndex.filter{ !(name == nil) }
-
+```
+```Ruby
 Missing filter
 
 
 UsersIndex.filter{ !name }
 UsersIndex.filter{ !name? }
 UsersIndex.filter{ name == nil }
-
+```
+```Ruby
 Range filter
 
 UsersIndex.filter{ age > 42 }
@@ -208,33 +194,39 @@ UsersIndex.filter{ (age >= 40) & (age <= 50) }
  
 UsersIndex.filter{ (age > 40) & (age <= 50) }
 UsersIndex.filter{ (age >= 40) & (age < 50) }
-
+```
+```Ruby
 Bool filter
 
 
 UsersIndex.filter{ must(name == 'Name').should(age == 42, age == 45) }
-
+```
+```Ruby
 And filter
 
 
 UsersIndex.filter{ (name == 'Name') & (age < 42) }
-
+```
+```Ruby
 Or filter
 
 
 UsersIndex.filter{ (name == 'Name') | (age < 42) }
-
+```
+```Ruby
 Match all
 
 
 UsersIndex.filter{ match_all }
-
+```
+```Ruby
 Has child
 
 
 UsersIndex.filter{ has_child(:blog_tag).query(term: {tag: 'something'}) }
 UsersIndex.filter{ has_child(:comment).filter{ user == 'john' } }
-
+```
+```Ruby
 Has parent
 
 
